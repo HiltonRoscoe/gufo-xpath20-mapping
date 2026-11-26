@@ -1,0 +1,269 @@
+@prefix xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#coverage> a owl:Ontology ;
+    dc:title "gUFO XPath 2.0 mapping clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+xpath20:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath20:XPath20Language ;
+    cov:addressedBy xpath20:HostLanguage ;
+    rdfs:label "1 coverage"@en .
+
+xpath20:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath20:Item ;
+    cov:addressedBy xpath20:Sequence ;
+    cov:addressedBy xdm:Node ;
+    cov:addressedBy xsddt:AtomicValue ;
+    rdfs:label "2 coverage"@en .
+
+xpath20:Coverage-2_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:StaticContext ;
+    cov:addressedBy xpath20:CompatibilityMode ;
+    cov:addressedBy xpath31:StaticBaseUri ;
+    rdfs:label "2.1.1 coverage"@en .
+
+xpath20:Coverage-2_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:Focus ;
+    cov:addressedBy xpath31:DynamicContext ;
+    rdfs:label "2.1.2 coverage"@en .
+
+xpath20:Coverage-2_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Construction of a data model instance is xdm:InfosetConstruction, owned by https://hiltonroscoe.com/ns/gufo/xdm#. The bibliographic infoset is the recommendation of 24 October 2001. The modeled edition is XML Information Set (Second Edition), 4 February 2004. This module does not import either ontology and does not declare a construction class." ;
+    rdfs:label "2.2.1 coverage"@en .
+
+xpath20:Coverage-2_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Normalization and static type inference are the inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. Those rules are not OWL class axioms." ;
+    rdfs:label "2.2.3 coverage"@en .
+
+xpath20:Coverage-2_2_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath20:StaticAnalysis ;
+    rdfs:label "2.2.3.1 coverage"@en .
+
+xpath20:Coverage-2_2_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath20:Evaluation ;
+    rdfs:label "2.2.3.2 coverage"@en .
+
+xpath20:Coverage-2_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:StaticError ;
+    cov:addressedBy xpath31:DynamicError ;
+    cov:addressedBy xpath31:TypeError ;
+    rdfs:label "2.3.1 coverage"@en .
+
+xpath20:Coverage-2_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:precedes ;
+    rdfs:label "2.4.1 coverage"@en .
+
+xpath20:Coverage-2_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:Atomization ;
+    rdfs:label "2.4.2 coverage"@en .
+
+xpath20:Coverage-2_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The effective boolean value rules are a decision table over sequences. They are not a class hierarchy." ;
+    rdfs:label "2.4.3 coverage"@en .
+
+xpath20:Coverage-2_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Predefined schema types stay with https://hiltonroscoe.com/ns/gufo/xsddt#. The cited schema is XML Schema, Parts 0, 1, and 2 (Second Edition), 28 October 2004. The modeled datatype edition is W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012. xdm:untyped and xdm:untypedAtomic stay in XDM. This module does not import those ontologies and does not redeclare the types." ;
+    rdfs:label "2.5.1 coverage"@en .
+
+xpath20:Coverage-2_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath20:SequenceType ;
+    cov:addressedBy xpath20:ItemTest ;
+    rdfs:label "2.5.3 coverage"@en .
+
+xpath20:Coverage-2_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence type matching is a judgement over a value. Encoding the match as subclass would collapse item tests and kind tests that the grammar keeps distinct. SequenceType is the classifying type." ;
+    rdfs:label "2.5.4 coverage"@en .
+
+xpath20:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath20:Expression ;
+    rdfs:label "3 coverage"@en .
+
+xpath20:Coverage-3_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:Literal ;
+    rdfs:label "3.1.1 coverage"@en .
+
+xpath20:Coverage-3_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:VariableReference ;
+    rdfs:label "3.1.2 coverage"@en .
+
+xpath20:Coverage-3_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ContextItemExpression ;
+    rdfs:label "3.1.4 coverage"@en .
+
+xpath20:Coverage-3_1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:FunctionCall ;
+    rdfs:label "3.1.5 coverage"@en .
+
+xpath20:Coverage-3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:PathExpression ;
+    rdfs:label "3.2 coverage"@en .
+
+xpath20:Coverage-3_2_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:Axis ;
+    rdfs:label "3.2.1.1 coverage"@en .
+
+xpath20:Coverage-3_2_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:NodeTest ;
+    rdfs:label "3.2.1.2 coverage"@en .
+
+xpath20:Coverage-3_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:Predicate ;
+    rdfs:label "3.2.2 coverage"@en .
+
+xpath20:Coverage-3_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:SequenceExpression ;
+    rdfs:label "3.3.1 coverage"@en .
+
+xpath20:Coverage-3_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:FilterExpression ;
+    rdfs:label "3.3.2 coverage"@en .
+
+xpath20:Coverage-3_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:NodeCombination ;
+    rdfs:label "3.3.3 coverage"@en .
+
+xpath20:Coverage-3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ArithmeticExpression ;
+    rdfs:label "3.4 coverage"@en .
+
+xpath20:Coverage-3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ComparisonExpression ;
+    rdfs:label "3.5 coverage"@en .
+
+xpath20:Coverage-3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:LogicalExpression ;
+    rdfs:label "3.6 coverage"@en .
+
+xpath20:Coverage-3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ForExpression ;
+    cov:addressedBy xpath31:VariableBinding ;
+    rdfs:label "3.7 coverage"@en .
+
+xpath20:Coverage-3_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ConditionalExpression ;
+    rdfs:label "3.8 coverage"@en .
+
+xpath20:Coverage-3_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:QuantifiedExpression ;
+    rdfs:label "3.9 coverage"@en .
+
+xpath20:Coverage-3_10_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:InstanceOfExpression ;
+    rdfs:label "3.10.1 coverage"@en .
+
+xpath20:Coverage-3_10_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:CastExpression ;
+    rdfs:label "3.10.2 coverage"@en .
+
+xpath20:Coverage-3_10_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:CastableExpression ;
+    rdfs:label "3.10.3 coverage"@en .
+
+xpath20:Coverage-3_10_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Constructor functions are defined by the function library. The owner https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported. This module does not declare the functions." ;
+    rdfs:label "3.10.4 coverage"@en .
+
+xpath20:Coverage-3_10_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:TreatExpression ;
+    rdfs:label "3.10.5 coverage"@en .
+
+xpath20:Coverage-F a cov:ClauseCoverage ;
+    cov:clauseNumber "F" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath20:XPathProcessor ;
+    rdfs:label "F coverage"@en .
+
+xpath20:Coverage-F_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath20:StaticTypingFeature ;
+    rdfs:label "F.1 coverage"@en .
+
+xpath20:Coverage-3_11_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xpath31:MapConstructor is only a 3.1 construct with no 2.0 delta." ;
+    rdfs:label "3.11.1 coverage"@en .
