@@ -1,0 +1,118 @@
+@prefix xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xpath20#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO XPath 2.0 mapping competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. A 2.0 item aligns with the XDM item and is not a function item. A sequence type categorizes a 2.0 sequence."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xpath20#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xpath20#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-item-aligns> a cq:Question ;
+    cq:id "item-aligns-with-xdm-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xpath20:Item markup:alignsWith xdm:Item }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-expression-aligns> a cq:Question ;
+    cq:id "expression-aligns-with-xpath31" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xpath20:Expression markup:alignsWith xpath31:Expression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-categorizes> a cq:Question ;
+    cq:id "sequence-type-categorizes-sequence" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xpath20:SequenceType gufo:categorizes xpath20:Sequence }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-item-test> a cq:Question ;
+    cq:id "item-test-subclasses-sequence" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { xpath20:ItemTest rdfs:subClassOf xpath20:Sequence }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-language-host> a cq:Question ;
+    cq:id "language-not-host" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xpath20:XPath20Language ;
+    cq:right xpath20:HostLanguage .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-item-not-type> a cq:Question ;
+    cq:id "item-not-sequence-type" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xpath20:Item ;
+    cq:right xpath20:SequenceType .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-evaluation-not-expression> a cq:Question ;
+    cq:id "evaluation-not-expression" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xpath20:Evaluation ;
+    cq:right xpath20:Expression .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#cq-not-function-item> a cq:Question ;
+    cq:id "item-not-function-item" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xpath20#probe-function-item> a owl:Ontology .
+        xdm:FunctionItem rdfs:subClassOf xdm:Item .
+        xdm:FunctionItem owl:disjointWith gufo:AbstractIndividual .
+        xpath20:witness a xpath20:Item , xdm:FunctionItem .
+        """ .

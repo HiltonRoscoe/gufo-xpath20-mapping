@@ -1,0 +1,454 @@
+@prefix xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#clauses> a owl:Ontology ;
+    dc:title "gUFO XPath 2.0 mapping clause manifest"@en ;
+    rdfs:comment "Leaves for the Second Edition of 14 December 2010 and one XPath 3.1 construct that has no 2.0 section. Numbers and headings only. Not part of the reasoned ontology."@en .
+
+xpath20:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+xpath20:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Basics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2 Basics"@en .
+
+xpath20:Clause-2_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Expression Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2.1 Expression Context"@en .
+
+xpath20:Clause-2_1_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_1 ;
+    cov:clauseNumber "2.1.1" ;
+    cov:clauseTitle "Static Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1.1 Static Context"@en .
+
+xpath20:Clause-2_1_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_1 ;
+    cov:clauseNumber "2.1.2" ;
+    cov:clauseTitle "Dynamic Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1.2 Dynamic Context"@en .
+
+xpath20:Clause-2_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Processing Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2.2 Processing Model"@en .
+
+xpath20:Clause-2_2_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_2 ;
+    cov:clauseNumber "2.2.1" ;
+    cov:clauseTitle "Data Model Generation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.1 Data Model Generation"@en .
+
+xpath20:Clause-2_2_3 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_2 ;
+    cov:clauseNumber "2.2.3" ;
+    cov:clauseTitle "Expression Processing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.3 Expression Processing"@en .
+
+xpath20:Clause-2_2_3_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_2_3 ;
+    cov:clauseNumber "2.2.3.1" ;
+    cov:clauseTitle "Static Analysis Phase"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.3.1 Static Analysis Phase"@en .
+
+xpath20:Clause-2_2_3_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_2_3 ;
+    cov:clauseNumber "2.2.3.2" ;
+    cov:clauseTitle "Dynamic Evaluation Phase"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.3.2 Dynamic Evaluation Phase"@en .
+
+xpath20:Clause-2_3 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Error Handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2.3 Error Handling"@en .
+
+xpath20:Clause-2_3_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_3 ;
+    cov:clauseNumber "2.3.1" ;
+    cov:clauseTitle "Kinds of Errors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3.1 Kinds of Errors"@en .
+
+xpath20:Clause-2_4 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2 ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Concepts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2.4 Concepts"@en .
+
+xpath20:Clause-2_4_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_4 ;
+    cov:clauseNumber "2.4.1" ;
+    cov:clauseTitle "Document Order"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.1 Document Order"@en .
+
+xpath20:Clause-2_4_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_4 ;
+    cov:clauseNumber "2.4.2" ;
+    cov:clauseTitle "Atomization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.2 Atomization"@en .
+
+xpath20:Clause-2_4_3 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_4 ;
+    cov:clauseNumber "2.4.3" ;
+    cov:clauseTitle "Effective Boolean Value"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.3 Effective Boolean Value"@en .
+
+xpath20:Clause-2_5 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2 ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2.5 Types"@en .
+
+xpath20:Clause-2_5_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_5 ;
+    cov:clauseNumber "2.5.1" ;
+    cov:clauseTitle "Predefined Schema Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.1 Predefined Schema Types"@en .
+
+xpath20:Clause-2_5_3 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_5 ;
+    cov:clauseNumber "2.5.3" ;
+    cov:clauseTitle "SequenceType Syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.3 SequenceType Syntax"@en .
+
+xpath20:Clause-2_5_4 a cov:Clause ;
+    cov:parentClause xpath20:Clause-2_5 ;
+    cov:clauseNumber "2.5.4" ;
+    cov:clauseTitle "SequenceType Matching"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.4 SequenceType Matching"@en .
+
+xpath20:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3 Expressions"@en .
+
+xpath20:Clause-3_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Primary Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3.1 Primary Expressions"@en .
+
+xpath20:Clause-3_1_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_1 ;
+    cov:clauseNumber "3.1.1" ;
+    cov:clauseTitle "Literals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.1 Literals"@en .
+
+xpath20:Clause-3_1_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_1 ;
+    cov:clauseNumber "3.1.2" ;
+    cov:clauseTitle "Variable References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.2 Variable References"@en .
+
+xpath20:Clause-3_1_4 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_1 ;
+    cov:clauseNumber "3.1.4" ;
+    cov:clauseTitle "Context Item Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.4 Context Item Expression"@en .
+
+xpath20:Clause-3_1_5 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_1 ;
+    cov:clauseNumber "3.1.5" ;
+    cov:clauseTitle "Function Calls"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.5 Function Calls"@en .
+
+xpath20:Clause-3_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Path Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 Path Expressions"@en .
+
+xpath20:Clause-3_2_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_2 ;
+    cov:clauseNumber "3.2.1" ;
+    cov:clauseTitle "Steps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3.2.1 Steps"@en .
+
+xpath20:Clause-3_2_1_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_2_1 ;
+    cov:clauseNumber "3.2.1.1" ;
+    cov:clauseTitle "Axes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.1.1 Axes"@en .
+
+xpath20:Clause-3_2_1_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_2_1 ;
+    cov:clauseNumber "3.2.1.2" ;
+    cov:clauseTitle "Node Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.1.2 Node Tests"@en .
+
+xpath20:Clause-3_2_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_2 ;
+    cov:clauseNumber "3.2.2" ;
+    cov:clauseTitle "Predicates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.2 Predicates"@en .
+
+xpath20:Clause-3_3 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Sequence Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3.3 Sequence Expressions"@en .
+
+xpath20:Clause-3_3_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_3 ;
+    cov:clauseNumber "3.3.1" ;
+    cov:clauseTitle "Constructing Sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3.1 Constructing Sequences"@en .
+
+xpath20:Clause-3_3_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_3 ;
+    cov:clauseNumber "3.3.2" ;
+    cov:clauseTitle "Filter Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3.2 Filter Expressions"@en .
+
+xpath20:Clause-3_3_3 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_3 ;
+    cov:clauseNumber "3.3.3" ;
+    cov:clauseTitle "Combining Node Sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3.3 Combining Node Sequences"@en .
+
+xpath20:Clause-3_4 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Arithmetic Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4 Arithmetic Expressions"@en .
+
+xpath20:Clause-3_5 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseTitle "Comparison Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5 Comparison Expressions"@en .
+
+xpath20:Clause-3_6 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.6" ;
+    cov:clauseTitle "Logical Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6 Logical Expressions"@en .
+
+xpath20:Clause-3_7 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseTitle "For Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.7 For Expressions"@en .
+
+xpath20:Clause-3_8 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.8" ;
+    cov:clauseTitle "Conditional Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.8 Conditional Expressions"@en .
+
+xpath20:Clause-3_9 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.9" ;
+    cov:clauseTitle "Quantified Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.9 Quantified Expressions"@en .
+
+xpath20:Clause-3_10 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3 ;
+    cov:clauseNumber "3.10" ;
+    cov:clauseTitle "Expressions on SequenceTypes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3.10 Expressions on SequenceTypes"@en .
+
+xpath20:Clause-3_10_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_10 ;
+    cov:clauseNumber "3.10.1" ;
+    cov:clauseTitle "Instance Of"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.10.1 Instance Of"@en .
+
+xpath20:Clause-3_10_2 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_10 ;
+    cov:clauseNumber "3.10.2" ;
+    cov:clauseTitle "Cast"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.10.2 Cast"@en .
+
+xpath20:Clause-3_10_3 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_10 ;
+    cov:clauseNumber "3.10.3" ;
+    cov:clauseTitle "Castable"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.10.3 Castable"@en .
+
+xpath20:Clause-3_10_4 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_10 ;
+    cov:clauseNumber "3.10.4" ;
+    cov:clauseTitle "Constructor Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.10.4 Constructor Functions"@en .
+
+xpath20:Clause-3_10_5 a cov:Clause ;
+    cov:parentClause xpath20:Clause-3_10 ;
+    cov:clauseNumber "3.10.5" ;
+    cov:clauseTitle "Treat"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.10.5 Treat"@en .
+
+xpath20:Clause-F a cov:Clause ;
+    cov:clauseNumber "F" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F Conformance"@en .
+
+xpath20:Clause-F_1 a cov:Clause ;
+    cov:parentClause xpath20:Clause-F ;
+    cov:clauseNumber "F.1" ;
+    cov:clauseTitle "Static Typing Feature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1 Static Typing Feature"@en .
+
+xpath20:Clause-3_11_1 a cov:Clause ;
+    cov:clauseNumber "3.11.1" ;
+    cov:clauseTitle "Map constructor (XPath 3.1 only)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.11.1 Map constructor"@en .

@@ -1,0 +1,77 @@
+@prefix xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. These individuals are bookkeeping.
+# This mapping owns no citation-graph IRIs: tracks is empty, members is empty,
+# and the XPath 2.0 editions roll up under gufo-xpath31.
+# Modeled-edition strings were read from the pins named below.
+# Where the cited edition differs, no file of this ontology imports that ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XPath 2.0 citation records"@en ;
+    rdfs:comment "Bibliographic entries of the Second Edition of 14 December 2010, compared with the modeled editions of the XPath 3.1 and XDM pins."@en .
+
+xpath20:xpath20 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) 2.0 (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XML Path Language (XPath) 2.0 (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath31#> ;
+    rdfs:comment "Pin 79d121dc5f70b133af6bcdb95d25af9c63d07fcf, spine comment: XML Path Language (XPath) 3.1, W3C Recommendation 21 March 2017. The strings differ, so the ontology is not imported and no 3.1 class is subclassed. False axioms, named again on markup:alignsWith: clause 1, xpath31:XPath31Language is the language of 21 March 2017 and a different edition is a different language; clause 1, xpath31:HostLanguage embeds XPath 3.1; clauses 2 and 3, xpath31:Expression allows function items, maps, and arrays; clause 2.1.2, xpath31:contextItem ranges over xdm:Item; clause 2.2.3.1, xpath31:analyzes ranges over xpath31:Expression; clause 2.2.3.2, xpath31:hasResult ranges over xdm:Sequence; clause 2.4.2, xpath31:Atomization says a function item has no typed value; clause 2.5.3, xpath31:SequenceType includes function tests, map tests, and array tests; clause 3.7, xpath31:boundSequence ranges over xdm:Sequence; section F, xpath31:XPathProcessor evaluates XPath 3.1 expressions."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#> cit:modeledEdition "XML Path Language (XPath) 3.1, W3C Recommendation 21 March 2017" .
+
+xpath20:xdm20 a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    rdfs:comment "E.1 names that Second Edition. Pin 0347265648c9e1944aefffd180132b10e2f08540, spine comment: XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017. The xpath31 citation record on the same IRI also writes XQuery and XPath Data Model 3.1, 21 March 2017. Neither string is the cited edition, so the ontology is not imported. Clause 2 is false of xdm:Item: an item is an atomic value or a node, and xdm:Item is a node, a function item, or an atomic value. Clause 2 is false of xdm:Sequence: xdm:hasMember ranges over xdm:Item. Node kinds have no false axiom and stay the xdm IRIs."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017" .
+
+xpath20:schema10 a markup:ReferencedPublication ;
+    rdfs:label "XML Schema, Parts 0, 1, and 2 (Second Edition), 28 October 2004"@en ;
+    cit:citedEdition "XML Schema, Parts 0, 1, and 2 (Second Edition), 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "E.1 names the Second Edition of 28 October 2004. The xpath31 pin writes the modeled edition W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012. The strings differ, so the datatype ontology is not imported. No false axiom of xsddt:AtomicValue is named, so that IRI is used and the class is not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" .
+
+xpath20:functions20 a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Functions and Operators (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Functions and Operators (Second Edition), 14 December 2010" ;
+    rdfs:comment "Not imported. The owner https://hiltonroscoe.com/ns/gufo/xpath-functions# has no repository in these pins. Constructor functions and operator tables are not declared here."@en .
+
+xpath20:formalSemantics a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010" ;
+    rdfs:comment "Not axiomatized. The inference rules are not OWL axioms."@en .
+
+xpath20:infoset2001 a markup:ReferencedPublication ;
+    rdfs:label "XML Information Set, 24 October 2001"@en ;
+    cit:citedEdition "XML Information Set, 24 October 2001" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "E.2 names the recommendation of 24 October 2001. The xdm pin writes the modeled edition XML Information Set (Second Edition), 4 February 2004. The strings differ, so the infoset ontology is not imported. Construction stays xdm:InfosetConstruction and is not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+xpath20:xml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 or XML 1.1"@en ;
+    cit:citedEdition "XML 1.0 or XML 1.1" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "Section 1 leaves the XML edition as XML 1.0 or XML 1.1. That alternative is not one modeled edition. The xpath31 pin writes XML 1.0 Fifth Edition, 26 November 2008. The xdm pin writes XML 1.0 (Fifth Edition), 26 November 2008. Not imported. No document class is declared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xpath20:xpath10 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) Version 1.0, 16 November 1999"@en ;
+    cit:citedEdition "XML Path Language (XPath) Version 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    rdfs:comment "E.2 names the 1999 recommendation. The incorporated XPath is 2.0. The xpath31 pin writes the modeled edition XPath 1.0, 16 November 1999. The 1999 language is not this edition, so it is not imported. Compatibility mode remains xpath31:CompatibilityMode, because no axiom of that mode is false."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, 16 November 1999" .
