@@ -10,6 +10,14 @@
 # markup:alignsWith is the markup property. It is not redeclared.
 # Each triple names the 2.0 axiom that is false of the owner class.
 # The link is not a subclass.
+# Focus, variable binding, and atomization are not aligned.
+# A Second Edition context item is a node or an atomic value, and both are
+# subclasses of xdm:Item, so xpath31:contextItem ranging over xdm:Item still holds.
+# A sequence of those values is still an xdm:Sequence, so xpath31:boundSequence
+# ranging over xdm:Sequence still holds, and xpath31:hasResult ranging over
+# xdm:Sequence still holds.
+# The function-item sentence on xpath31:Atomization does not say a Second Edition
+# atomization atomizes a function item.
 
 <https://hiltonroscoe.com/ns/gufo/xpath20#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
@@ -21,13 +29,12 @@ xpath20:HostLanguage markup:alignsWith xpath31:HostLanguage .
 xpath20:Item markup:alignsWith xdm:Item .
 xpath20:Sequence markup:alignsWith xdm:Sequence .
 xpath20:Expression markup:alignsWith xpath31:Expression .
-xpath20:Focus markup:alignsWith xpath31:Focus .
 xpath20:StaticAnalysis markup:alignsWith xpath31:StaticAnalysis .
 xpath20:Evaluation markup:alignsWith xpath31:Evaluation .
-xpath20:Atomization markup:alignsWith xpath31:Atomization .
 xpath20:SequenceType markup:alignsWith xpath31:SequenceType .
-xpath20:VariableBinding markup:alignsWith xpath31:VariableBinding .
 xpath20:XPathProcessor markup:alignsWith xpath31:XPathProcessor .
+xpath20:CompatibilityMode markup:alignsWith xpath31:CompatibilityMode .
+xpath20:StaticTypingFeature markup:alignsWith xpath31:StaticTypingFeature .
 
 [] a owl:Axiom ;
     owl:annotatedSource xpath20:XPath20Language ;
@@ -60,12 +67,6 @@ xpath20:XPathProcessor markup:alignsWith xpath31:XPathProcessor .
     rdfs:comment "Clauses 2 and 3. This owner axiom is false of xpath31:Expression: the value is a sequence of clause 2 items. The 3.1 class allows function items, maps, and arrays in the value." .
 
 [] a owl:Axiom ;
-    owl:annotatedSource xpath20:Focus ;
-    owl:annotatedProperty markup:alignsWith ;
-    owl:annotatedTarget xpath31:Focus ;
-    rdfs:comment "Clause 2.1.2. This owner axiom is false of xpath31:Focus: the context item is an atomic value or a node. xpath31:contextItem ranges over xdm:Item." .
-
-[] a owl:Axiom ;
     owl:annotatedSource xpath20:StaticAnalysis ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget xpath31:StaticAnalysis ;
@@ -75,13 +76,7 @@ xpath20:XPathProcessor markup:alignsWith xpath31:XPathProcessor .
     owl:annotatedSource xpath20:Evaluation ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget xpath31:Evaluation ;
-    rdfs:comment "Clause 2.2.3.2. This owner axiom is false of xpath31:Evaluation: the result is a clause 2 sequence. xpath31:hasResult ranges over xdm:Sequence." .
-
-[] a owl:Axiom ;
-    owl:annotatedSource xpath20:Atomization ;
-    owl:annotatedProperty markup:alignsWith ;
-    owl:annotatedTarget xpath31:Atomization ;
-    rdfs:comment "Clause 2.4.2. This owner axiom is false of xpath31:Atomization: atomization applies to nodes and atomic values. The 3.1 class says a function item has no typed value." .
+    rdfs:comment "Clause 2.2.3.2. This owner axiom is false of xpath31:Evaluation: xpath31:evaluates ranges over xpath31:Expression. A 2.0 evaluation evaluates a 2.0 expression, not an XPath 3.1 expression." .
 
 [] a owl:Axiom ;
     owl:annotatedSource xpath20:SequenceType ;
@@ -90,13 +85,19 @@ xpath20:XPathProcessor markup:alignsWith xpath31:XPathProcessor .
     rdfs:comment "Clause 2.5.3. This owner axiom is false of xpath31:SequenceType: an item type is a kind test, item(), or an atomic type. The 3.1 class includes function tests, map tests, and array tests." .
 
 [] a owl:Axiom ;
-    owl:annotatedSource xpath20:VariableBinding ;
-    owl:annotatedProperty markup:alignsWith ;
-    owl:annotatedTarget xpath31:VariableBinding ;
-    rdfs:comment "Clause 3.7. This owner axiom is false of xpath31:VariableBinding: the bound sequence is a clause 2 sequence. xpath31:boundSequence ranges over xdm:Sequence." .
-
-[] a owl:Axiom ;
     owl:annotatedSource xpath20:XPathProcessor ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget xpath31:XPathProcessor ;
     rdfs:comment "Section F. This owner axiom is false of xpath31:XPathProcessor: the processor evaluates XPath 3.1 expressions." .
+
+[] a owl:Axiom ;
+    owl:annotatedSource xpath20:CompatibilityMode ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:CompatibilityMode ;
+    rdfs:comment "Clause 2.1.1. This owner axiom is false of xpath31:CompatibilityMode: the mode inheres in exactly one xpath31:XPathProcessor, and that processor evaluates XPath 3.1 expressions." .
+
+[] a owl:Axiom ;
+    owl:annotatedSource xpath20:StaticTypingFeature ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:StaticTypingFeature ;
+    rdfs:comment "Section F.1. This owner axiom is false of xpath31:StaticTypingFeature: the feature inheres in exactly one xpath31:XPathProcessor, and that processor evaluates XPath 3.1 expressions." .

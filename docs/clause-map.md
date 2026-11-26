@@ -29,7 +29,7 @@ Written before any axiom. The cited edition is the bibliographic entry. The stri
 | Formal Semantics | XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010 | none | Citation. Inference rules are not OWL axioms. |
 | Infoset | XML Information Set, 24 October 2001 | XML Information Set (Second Edition), 4 February 2004 | Editions differ. Not imported. Construction stays `xdm:InfosetConstruction` and is not redeclared. |
 | XML 1.0 or XML 1.1 | the pair is left open by section 1 | XML 1.0 Fifth Edition, 26 November 2008 | The entry is an alternative, so it is not one modeled edition. Not imported. No document class is declared. |
-| XPath 1.0 | XML Path Language (XPath) Version 1.0, 16 November 1999 | XPath 1.0, 16 November 1999 | The incorporated language is 2.0. Not imported. Compatibility mode is `xpath31:CompatibilityMode`. |
+| XPath 1.0 | XML Path Language (XPath) Version 1.0, 16 November 1999 | XPath 1.0, 16 November 1999 | The incorporated language is 2.0. Not imported. Compatibility mode is `xpath20:CompatibilityMode`, aligned with `xpath31:CompatibilityMode`, because the 3.1 mode inheres in `xpath31:XPathProcessor`. |
 
 ## Same construct
 
@@ -37,11 +37,12 @@ No owner axiom is false of the class. The mapping uses the existing IRI. It does
 
 | Clause | IRI |
 |---|---|
-| 2.1.1 | `xpath31:StaticContext`, `xpath31:CompatibilityMode`, `xpath31:StaticBaseUri` |
-| 2.1.2 | `xpath31:DynamicContext` |
+| 2.1.1 | `xpath31:StaticContext`, `xpath31:StaticBaseUri` |
+| 2.1.2 | `xpath31:DynamicContext`, `xpath31:Focus` |
 | 2 | `xdm:Node` and the seven node kinds, `xdm:ExpandedQName`, `xdm:untyped`, `xdm:untypedAtomic`, `xsddt:AtomicValue` |
 | 2.3.1 | `xpath31:StaticError`, `xpath31:DynamicError`, `xpath31:TypeError` |
 | 2.4.1 | `xdm:precedes` |
+| 2.4.2 | `xpath31:Atomization` |
 | 2.4.6 | `xpath31:RelativeUriResolution` |
 | 3.1.1 | `xpath31:Literal` |
 | 3.1.2 | `xpath31:VariableReference` |
@@ -58,16 +59,17 @@ No owner axiom is false of the class. The mapping uses the existing IRI. It does
 | 3.4 | `xpath31:ArithmeticExpression` |
 | 3.5 | `xpath31:ComparisonExpression`, `xpath31:ValueComparison`, `xpath31:GeneralComparison`, `xpath31:NodeComparison` |
 | 3.6 | `xpath31:LogicalExpression` |
-| 3.7 | `xpath31:ForExpression` |
+| 3.7 | `xpath31:ForExpression`, `xpath31:VariableBinding` |
 | 3.8 | `xpath31:ConditionalExpression` |
 | 3.9 | `xpath31:QuantifiedExpression` |
 | 3.10.1 | `xpath31:InstanceOfExpression` |
 | 3.10.2 | `xpath31:CastExpression` |
 | 3.10.3 | `xpath31:CastableExpression` |
 | 3.10.5 | `xpath31:TreatExpression` |
-| F.1 | `xpath31:StaticTypingFeature` |
 
 A path still selects nodes. The thirteen axes, including the namespace axis, are the same enumeration. A literal, a static function call, and a comparison do not gain a function item, a map, or an array in this edition. Those owner axioms stay true, so the classes stay the 3.1 IRIs.
+
+The focus stays `xpath31:Focus`. A Second Edition context item is a node or an atomic value, and both are subclasses of `xdm:Item`, so `xpath31:contextItem` ranging over `xdm:Item` still holds. Atomization stays `xpath31:Atomization`. The sentence that a function item has no typed value does not say a Second Edition atomization atomizes a function item. A variable binding stays `xpath31:VariableBinding`. A sequence of nodes and atomic values is still an `xdm:Sequence`, so `xpath31:boundSequence` ranging over `xdm:Sequence` still holds. `xpath31:hasResult` ranging over `xdm:Sequence` still holds for an evaluation result.
 
 ## False owner axioms
 
@@ -80,13 +82,12 @@ Not an import and not a subclass. Each new class states `markup:alignsWith` in `
 | 2 | `xpath20:Item` | `xdm:Item` | An item is an atomic value or a node. `xdm:Item` is a node, a function item, or an atomic value. |
 | 2 | `xpath20:Sequence` | `xdm:Sequence` | A member is an item under the clause 2 rule. `xdm:hasMember` ranges over `xdm:Item`. |
 | 2 and 3 | `xpath20:Expression` | `xpath31:Expression` | The value is a sequence of clause 2 items. The 3.1 class allows function items, maps, and arrays in the value. |
-| 2.1.2 | `xpath20:Focus` | `xpath31:Focus` | The context item is an atomic value or a node. `xpath31:contextItem` ranges over `xdm:Item`. |
+| 2.1.1 | `xpath20:CompatibilityMode` | `xpath31:CompatibilityMode` | The mode inheres in exactly one `xpath31:XPathProcessor`, and that processor evaluates XPath 3.1 expressions. |
 | 2.2.3.1 | `xpath20:StaticAnalysis` | `xpath31:StaticAnalysis` | Analysis is of one expression of this edition. `xpath31:analyzes` ranges over `xpath31:Expression`. |
-| 2.2.3.2 | `xpath20:Evaluation` | `xpath31:Evaluation` | The result is a clause 2 sequence. `xpath31:hasResult` ranges over `xdm:Sequence`. |
-| 2.4.2 | `xpath20:Atomization` | `xpath31:Atomization` | Atomization applies to nodes and atomic values. The 3.1 class says a function item has no typed value. |
+| 2.2.3.2 | `xpath20:Evaluation` | `xpath31:Evaluation` | `xpath31:evaluates` ranges over `xpath31:Expression`. A 2.0 evaluation evaluates a 2.0 expression, not an XPath 3.1 expression. |
 | 2.5.3 | `xpath20:SequenceType` | `xpath31:SequenceType` | An item type is a kind test, `item()`, or an atomic type. The 3.1 class includes function tests, map tests, and array tests. |
-| 3.7 | `xpath20:VariableBinding` | `xpath31:VariableBinding` | The bound sequence is a clause 2 sequence. `xpath31:boundSequence` ranges over `xdm:Sequence`. |
 | F | `xpath20:XPathProcessor` | `xpath31:XPathProcessor` | The processor evaluates XPath 3.1 expressions. |
+| F.1 | `xpath20:StaticTypingFeature` | `xpath31:StaticTypingFeature` | The feature inheres in exactly one `xpath31:XPathProcessor`, and that processor evaluates XPath 3.1 expressions. |
 
 `xpath20:SequenceType` is a `gufo:Type`. It `gufo:categorizes` `xpath20:Sequence`. `xpath20:ItemTest` is an instance of that type and a subclass of `xpath20:Sequence`. There is no local classifies property.
 

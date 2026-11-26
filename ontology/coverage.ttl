@@ -31,14 +31,14 @@ xpath20:Coverage-2_1_1 a cov:ClauseCoverage ;
     cov:clauseNumber "2.1.1" ;
     cov:status "encoded" ;
     cov:addressedBy xpath31:StaticContext ;
-    cov:addressedBy xpath31:CompatibilityMode ;
+    cov:addressedBy xpath20:CompatibilityMode ;
     cov:addressedBy xpath31:StaticBaseUri ;
     rdfs:label "2.1.1 coverage"@en .
 
 xpath20:Coverage-2_1_2 a cov:ClauseCoverage ;
     cov:clauseNumber "2.1.2" ;
     cov:status "encoded" ;
-    cov:addressedBy xpath20:Focus ;
+    cov:addressedBy xpath31:Focus ;
     cov:addressedBy xpath31:DynamicContext ;
     rdfs:label "2.1.2 coverage"@en .
 
@@ -83,7 +83,7 @@ xpath20:Coverage-2_4_1 a cov:ClauseCoverage ;
 xpath20:Coverage-2_4_2 a cov:ClauseCoverage ;
     cov:clauseNumber "2.4.2" ;
     cov:status "encoded" ;
-    cov:addressedBy xpath20:Atomization ;
+    cov:addressedBy xpath31:Atomization ;
     rdfs:label "2.4.2 coverage"@en .
 
 xpath20:Coverage-2_4_3 a cov:ClauseCoverage ;
@@ -205,7 +205,7 @@ xpath20:Coverage-3_7 a cov:ClauseCoverage ;
     cov:clauseNumber "3.7" ;
     cov:status "encoded" ;
     cov:addressedBy xpath31:ForExpression ;
-    cov:addressedBy xpath20:VariableBinding ;
+    cov:addressedBy xpath31:VariableBinding ;
     rdfs:label "3.7 coverage"@en .
 
 xpath20:Coverage-3_8 a cov:ClauseCoverage ;
@@ -259,7 +259,7 @@ xpath20:Coverage-F a cov:ClauseCoverage ;
 xpath20:Coverage-F_1 a cov:ClauseCoverage ;
     cov:clauseNumber "F.1" ;
     cov:status "encoded" ;
-    cov:addressedBy xpath31:StaticTypingFeature ;
+    cov:addressedBy xpath20:StaticTypingFeature ;
     rdfs:label "F.1 coverage"@en .
 
 xpath20:Coverage-3_11_1 a cov:ClauseCoverage ;

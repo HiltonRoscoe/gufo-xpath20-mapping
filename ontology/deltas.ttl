@@ -23,13 +23,20 @@
 # Same construct, no owner axiom is false: the existing IRI is named with rdfs:seeAlso.
 # A 2.0 axiom that is false of the owner class is a new class below. Alignment is a separate module.
 # This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+# Focus, variable binding, and atomization stay the 3.1 IRIs.
+# A Second Edition context item is a node or an atomic value, and both are subclasses of xdm:Item,
+# so xpath31:contextItem ranging over xdm:Item still holds.
+# A sequence of those values is still an xdm:Sequence, so xpath31:boundSequence ranging over
+# xdm:Sequence still holds, and xpath31:hasResult ranging over xdm:Sequence still holds.
+# The function-item sentence on xpath31:Atomization does not say a Second Edition atomization
+# atomizes a function item.
 
 <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> a owl:Ontology ;
     owl:imports <http://purl.org/nemo/gufo#> ,
                 <https://hiltonroscoe.com/ns/gufo/markup#> ;
     rdfs:seeAlso
-        xpath31:StaticContext , xpath31:DynamicContext , xpath31:CompatibilityMode , xpath31:StaticBaseUri ,
-        xpath31:StaticTypingFeature , xpath31:RelativeUriResolution ,
+        xpath31:StaticContext , xpath31:DynamicContext , xpath31:Focus , xpath31:StaticBaseUri ,
+        xpath31:Atomization , xpath31:VariableBinding , xpath31:RelativeUriResolution ,
         xpath31:Literal , xpath31:VariableReference , xpath31:ContextItemExpression , xpath31:FunctionCall ,
         xpath31:PathExpression , xpath31:Step , xpath31:Axis , xpath31:NodeTest , xpath31:NameTest , xpath31:KindTest ,
         xpath31:Predicate , xpath31:SequenceExpression , xpath31:FilterExpression , xpath31:NodeCombination ,
@@ -70,8 +77,8 @@ xpath20:Item a owl:Class , gufo:AbstractIndividualType ;
     rdfs:label "XPath 2.0 item"@en ;
     skos:definition "An atomic value or a node. The same individual is a sequence of length one. A function item is not an item."@en ;
     cov:clauseNumber "2" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xdm:Item: an item is an atomic value or a node, while xdm:Item is a node, a function item, or an atomic value. Not a subclass. The node is xdm:Node. The atomic value is xsddt:AtomicValue."@en ;
-    owl:disjointWith xpath20:SequenceType , xpath20:Expression , xpath20:Focus ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xdm:Item: an item is an atomic value or a node, while xdm:Item is a node, a function item, or an atomic value. Not a subclass. The node is xdm:Node. The atomic value is xsddt:AtomicValue. Every 2.0 item is a node or an atomic value. The class is not owl:disjointWith xdm:FunctionItem. A function item is an abstract individual."@en ;
+    owl:disjointWith xpath20:SequenceType , xpath20:Expression ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
 
 xpath20:Sequence a owl:Class , gufo:AbstractIndividualType ;
@@ -80,7 +87,7 @@ xpath20:Sequence a owl:Class , gufo:AbstractIndividualType ;
     skos:definition "An ordered collection of zero or more items. Each item is an atomic value or a node. A nested sequence is not a member."@en ;
     cov:clauseNumber "2" ;
     rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xdm:Sequence: a member is an item under clause 2, while xdm:hasMember ranges over xdm:Item. Not a subclass."@en ;
-    owl:disjointWith xpath20:Expression , xpath20:Focus ;
+    owl:disjointWith xpath20:Expression ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
 
 xpath20:Expression a owl:Class , gufo:AbstractIndividualType ;
@@ -89,15 +96,7 @@ xpath20:Expression a owl:Class , gufo:AbstractIndividualType ;
     skos:definition "An XPath 2.0 expression. Its value is one sequence of atomic values and nodes."@en ;
     cov:clauseNumber "3" ;
     rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xpath31:Expression: the value is a sequence of clause 2 items, while that class allows function items, maps, and arrays in the value. Not a subclass. A path, a literal, and a comparison remain the XPath 3.1 classes, because no axiom of those classes is false."@en ;
-    owl:disjointWith xpath20:Focus , xpath20:XPathProcessor ;
-    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
-
-xpath20:Focus a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf gufo:AbstractIndividual ;
-    rdfs:label "XPath 2.0 focus"@en ;
-    skos:definition "The context item, the context position, and the context size of an evaluation. The context item is an atomic value or a node."@en ;
-    cov:clauseNumber "2.1.2" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xpath31:Focus: the context item is an atomic value or a node, while xpath31:contextItem ranges over xdm:Item. Not a subclass."@en ;
+    owl:disjointWith xpath20:XPathProcessor ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
 
 xpath20:SequenceType a owl:Class , gufo:Type ;
@@ -117,14 +116,6 @@ xpath20:ItemTest a owl:Class , gufo:AbstractIndividualType , xpath20:SequenceTyp
     rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of xpath20:SequenceType, so it subclasses the categorized sequence. A function item does not match."@en ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
 
-xpath20:VariableBinding a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf gufo:AbstractIndividual ;
-    rdfs:label "XPath 2.0 variable binding"@en ;
-    skos:definition "The binding of one variable name to one sequence of atomic values and nodes."@en ;
-    cov:clauseNumber "3.7" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xpath31:VariableBinding: the bound sequence follows clause 2, while xpath31:boundSequence ranges over xdm:Sequence. Not a subclass. The for expression remains xpath31:ForExpression."@en ;
-    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
-
 xpath20:XPathProcessor a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:FunctionalComplex ;
     rdfs:label "XPath 2.0 processor"@en ;
@@ -132,6 +123,36 @@ xpath20:XPathProcessor a owl:Class , gufo:Kind ;
     cov:clauseNumber "F" ;
     rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex. This owner axiom is false of xpath31:XPathProcessor: that class evaluates XPath 3.1 expressions. Not a subclass. The processor is not the evaluation."@en ;
     owl:disjointWith xpath20:XPath20Language , xpath20:HostLanguage ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
+
+xpath20:CompatibilityMode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath20:XPathProcessor
+    ] ;
+    rdfs:label "XPath 1.0 compatibility mode"@en ;
+    skos:definition "An intrinsic mode of an XPath 2.0 processor. It is in effect when the processor applies the backward-compatibility rules."@en ;
+    cov:clauseNumber "2.1.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. It inheres in xpath20:XPathProcessor. This owner axiom is false of xpath31:CompatibilityMode: the mode inheres in exactly one xpath31:XPathProcessor, and that processor evaluates XPath 3.1 expressions. Not a subclass."@en ;
+    owl:disjointWith xpath20:XPath20Language ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
+
+xpath20:StaticTypingFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath20:XPathProcessor
+    ] ;
+    rdfs:label "static typing feature"@en ;
+    skos:definition "An optional intrinsic mode of an XPath 2.0 processor. It is in effect when the processor reports type errors during static analysis."@en ;
+    cov:clauseNumber "F.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. It inheres in xpath20:XPathProcessor. This owner axiom is false of xpath31:StaticTypingFeature: the feature inheres in exactly one xpath31:XPathProcessor, and that processor evaluates XPath 3.1 expressions. Not a subclass. It may be in effect together with compatibility mode."@en ;
+    owl:disjointWith xpath20:XPath20Language ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
 
 xpath20:StaticAnalysis a owl:Class , gufo:EventType ;
@@ -147,43 +168,12 @@ xpath20:Evaluation a owl:Class , gufo:EventType ;
     rdfs:label "XPath 2.0 evaluation"@en ;
     skos:definition "An event in which a processor evaluates one XPath 2.0 expression and obtains one sequence of atomic values and nodes."@en ;
     cov:clauseNumber "2.2.3.2" ;
-    rdfs:comment "Particular: event. Stereotype: gufo:EventType. This owner axiom is false of xpath31:Evaluation: the result is a clause 2 sequence, while xpath31:hasResult ranges over xdm:Sequence. Not a subclass."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. This owner axiom is false of xpath31:Evaluation: xpath31:evaluates ranges over xpath31:Expression. A 2.0 evaluation evaluates a 2.0 expression, not an XPath 3.1 expression. Not a subclass. xpath31:hasResult ranges over xdm:Sequence, and that range still holds."@en ;
     owl:disjointWith xpath20:Expression ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
 
-xpath20:Atomization a owl:Class , gufo:EventType ;
-    rdfs:subClassOf gufo:Event ;
-    rdfs:label "XPath 2.0 atomization"@en ;
-    skos:definition "An event in which a processor replaces each item of a sequence by atomic values. Each item is a node or an atomic value."@en ;
-    cov:clauseNumber "2.4.2" ;
-    rdfs:comment "Particular: event. Stereotype: gufo:EventType. This owner axiom is false of xpath31:Atomization: atomization applies to nodes and atomic values, while that class says a function item has no typed value. Not a subclass."@en ;
-    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
-
 [] a owl:AllDisjointClasses ;
-    owl:members ( xpath20:StaticAnalysis xpath20:Evaluation xpath20:Atomization ) .
-
-xpath20:contextItem a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:domain xpath20:Focus ;
-    rdfs:range xpath20:Item ;
-    rdfs:label "context item"@en ;
-    skos:definition "Relates a focus to the item being processed. The item is an atomic value or a node."@en ;
-    cov:clauseNumber "2.1.2" ;
-    rdfs:comment "Not xpath31:contextItem. That property ranges over xdm:Item."@en .
-
-xpath20:boundSequence a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:domain xpath20:VariableBinding ;
-    rdfs:range xpath20:Sequence ;
-    rdfs:label "bound sequence"@en ;
-    skos:definition "Relates a variable binding to the sequence it binds."@en ;
-    cov:clauseNumber "3.7" ;
-    rdfs:comment "Not xpath31:boundSequence. That property ranges over xdm:Sequence."@en .
-
-xpath20:bindsName a owl:DatatypeProperty , owl:FunctionalProperty ;
-    rdfs:domain xpath20:VariableBinding ;
-    rdfs:range xsd:string ;
-    rdfs:label "binds name"@en ;
-    skos:definition "Relates a variable binding to the variable name it binds."@en ;
-    cov:clauseNumber "3.7" .
+    owl:members ( xpath20:StaticAnalysis xpath20:Evaluation ) .
 
 xpath20:analyzes a owl:ObjectProperty ;
     rdfs:domain xpath20:StaticAnalysis ;
@@ -199,11 +189,12 @@ xpath20:hasResult a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "has result"@en ;
     skos:definition "Relates an evaluation to the one sequence that is its result."@en ;
     cov:clauseNumber "2.2.3.2" ;
-    rdfs:comment "Not xpath31:hasResult. That property ranges over xdm:Sequence."@en .
+    rdfs:comment "Relates a 2.0 evaluation to its result sequence. xpath31:hasResult ranges over xdm:Sequence, and a sequence of nodes and atomic values is still an xdm:Sequence."@en .
 
-xpath20:atomizes a owl:ObjectProperty ;
-    rdfs:domain xpath20:Atomization ;
-    rdfs:range xpath20:Sequence ;
-    rdfs:label "atomizes"@en ;
-    skos:definition "Relates an atomization to the sequence it atomizes."@en ;
-    cov:clauseNumber "2.4.2" .
+xpath20:evaluates a owl:ObjectProperty ;
+    rdfs:domain xpath20:Evaluation ;
+    rdfs:range xpath20:Expression ;
+    rdfs:label "evaluates"@en ;
+    skos:definition "Relates a 2.0 evaluation to the XPath 2.0 expression it evaluates."@en ;
+    cov:clauseNumber "2.2.3.2" ;
+    rdfs:comment "Not xpath31:evaluates. That property ranges over xpath31:Expression. A 2.0 evaluation evaluates a 2.0 expression, not an XPath 3.1 expression."@en .
