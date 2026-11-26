@@ -1,0 +1,13 @@
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# OWL 2 DL signature for the class named by xpath20:Item owl:disjointWith.
+# A declaration only. No superclass, no definition, no individual, no property.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xdm# .
+# It does not restate an XDM axiom.
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#dl-signature> a owl:Ontology ;
+    rdfs:comment "Declaration that makes xpath20:Item owl:disjointWith xdm:FunctionItem OWL 2 DL. Not a model of XDM and not an import of it."@en .
+
+xdm:FunctionItem a owl:Class .

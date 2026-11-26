@@ -108,18 +108,7 @@
     cq:probe """
         @prefix xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#> .
         @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
-        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
-        @prefix gufo: <http://purl.org/nemo/gufo#> .
-        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix owl: <http://www.w3.org/2002/07/owl#> .
-        <https://hiltonroscoe.com/ns/gufo/xpath20#probe-function-item> a owl:Ontology ;
-            rdfs:comment "A 2.0 item is not a function item. A function item is an abstract individual." .
-        xdm:FunctionItem rdfs:subClassOf gufo:AbstractIndividual .
-        xpath20:Item rdfs:subClassOf [
-            a owl:Class ;
-            owl:unionOf ( xdm:Node xsddt:AtomicValue )
-        ] .
-        xdm:Node owl:disjointWith xdm:FunctionItem .
-        xsddt:AtomicValue owl:disjointWith xdm:FunctionItem .
+        <https://hiltonroscoe.com/ns/gufo/xpath20#probe-function-item> a owl:Ontology .
         xpath20:witness a xpath20:Item , xdm:FunctionItem .
         """ .

@@ -107,6 +107,12 @@ class FoundationalGateTest {
                 .normalize();
         assertTrue(Files.isRegularFile(markup),
                 "sibling ontology is required and was not found: " + markup);
+        Path signature = ROOT.resolve("ontology/dl-signature.ttl");
+        assertTrue(Files.isRegularFile(signature),
+                "signature module is required and was not found: " + signature);
+        assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", List.of(signature)));
+        String spineText = Files.readString(ROOT.resolve("ontology/foundational.ttl"), StandardCharsets.UTF_8);
+        assertTrue(spineText.contains("<" + NS + "dl-signature>"), "spine does not import the signature module");
 
         for (Path file : files) {
             String text = Files.readString(file, StandardCharsets.UTF_8);
@@ -133,7 +139,8 @@ class FoundationalGateTest {
         assertFalse(references.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#>"), references);
         var support = List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
-                new SupportOntology(MARKUP, markup));
+                new SupportOntology(MARKUP, markup),
+                new SupportOntology(NS + "dl-signature", signature));
         var editionViolations = ReferenceAudit.check(NS, audited, support);
         assertTrue(editionViolations.isEmpty(), editionViolations.toString());
 
@@ -142,10 +149,7 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/coverage.ttl"),
                 null, null, null,
                 ROOT.resolve("ontology/provisions.tsv"));
-        var gate = new Gate(NS, files, List.of(
-                new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
-                new SupportOntology(MARKUP, markup)),
-                List.of(Bundled.gufoShapes()), cqs, coverage);
+        var gate = new Gate(NS, files, support, List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertTrue(result.passed(), result.report());
     }

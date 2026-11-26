@@ -3,9 +3,9 @@
 Pin: XML Path Language (XPath) 2.0 (Second Edition), W3C Recommendation 14 December 2010, in `references/REC-xpath20-20101214.html`.
 Namespace: `https://hiltonroscoe.com/ns/gufo/xpath20#`. Prefix: `xpath20`.
 
-This is a mapping. It is not a second XPath language. `tracks` is empty and this item owns no citation-graph IRIs. The XPath 2.0 editions roll up under gufo-xpath31. Classes of XPath 3.1 and of XDM are not redeclared.
+This is a mapping. It is not a second XPath language. `tracks` is empty and this item owns no citation-graph IRIs. The XPath 2.0 editions roll up under gufo-xpath31. Classes of XPath 3.1 are not redeclared. XDM classes are not restated. `ontology/dl-signature.ttl` declares `xdm:FunctionItem` and states no axiom of that class.
 
-The spine imports gUFO and `https://hiltonroscoe.com/ns/gufo/markup#` only. It does not import the coverage vocabulary or the citation vocabulary.
+The spine imports gUFO and `https://hiltonroscoe.com/ns/gufo/markup#`. It also imports `https://hiltonroscoe.com/ns/gufo/xpath20#dl-signature`. It does not import the coverage vocabulary or the citation vocabulary.
 
 ## Modeled editions read from the pins
 
@@ -80,7 +80,7 @@ Not an import and not a subclass. Each new class states `markup:alignsWith` in `
 | 1 | `xpath20:XPath20Language` | `xpath31:XPath31Language` | The class is the language of the recommendation of 21 March 2017, and a different edition is a different language. |
 | 1 | `xpath20:HostLanguage` | `xpath31:HostLanguage` | The host embeds XPath 3.1. This edition's host embeds XPath 2.0. |
 | 2 | `xpath20:Item` | `xdm:Item` | An item is an atomic value or a node. `xdm:Item` is a node, a function item, or an atomic value. |
-| 2 | `xpath20:Sequence` | `xdm:Sequence` | A member is an item under the clause 2 rule. `xdm:hasMember` ranges over `xdm:Item`. |
+| 2 | `xpath20:Sequence` | `xdm:Sequence` | The XDM comment says a sequence may hold a function item. A Second Edition sequence's members are nodes and atomic values. |
 | 2 and 3 | `xpath20:Expression` | `xpath31:Expression` | The value is a sequence of clause 2 items. The 3.1 class allows function items, maps, and arrays in the value. |
 | 2.1.1 | `xpath20:CompatibilityMode` | `xpath31:CompatibilityMode` | The mode inheres in exactly one `xpath31:XPathProcessor`, and that processor evaluates XPath 3.1 expressions. |
 | 2.2.3.1 | `xpath20:StaticAnalysis` | `xpath31:StaticAnalysis` | Analysis is of one expression of this edition. `xpath31:analyzes` ranges over `xpath31:Expression`. |

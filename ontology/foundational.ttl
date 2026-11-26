@@ -23,14 +23,18 @@
 # Where no owner axiom is false, the construct uses the existing IRI.
 # Where a 2.0 axiom is false of the 3.1 class, the class is new, it is not a
 # subclass, and ontology/alignment.ttl states markup:alignsWith and names the axiom.
-# XPath 3.1 classes and XDM classes are not redeclared.
+# XPath 3.1 classes are not redeclared. XDM classes are not restated.
+# ontology/dl-signature.ttl declares xdm:FunctionItem and states no axiom of that class.
 
 <https://hiltonroscoe.com/ns/gufo/xpath20#> a owl:Ontology ;
-    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath20#dl-signature> ;
     dc:title "gUFO-XPath 2.0 mapping spine"@en ;
     rdfs:comment """
         Mapping of XML Path Language (XPath) 2.0 (Second Edition), 14 December 2010,
-        onto XPath 3.1 and XDM 3.1. gUFO and markup are the only imports.
+        onto XPath 3.1 and XDM 3.1. gUFO and markup are imported.
+        The signature module declares xdm:FunctionItem and states no axiom of that class.
         No domain class is declared in this file. Delta classes are in ontology/deltas.ttl.
         The cited editions are not the modeled editions, so this spine does not import
         https://hiltonroscoe.com/ns/gufo/xpath31# or https://hiltonroscoe.com/ns/gufo/xdm#.

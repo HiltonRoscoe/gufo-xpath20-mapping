@@ -58,7 +58,7 @@ xpath20:StaticTypingFeature markup:alignsWith xpath31:StaticTypingFeature .
     owl:annotatedSource xpath20:Sequence ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget xdm:Sequence ;
-    rdfs:comment "Clause 2. This owner axiom is false of xdm:Sequence: a member is an item under clause 2. xdm:hasMember ranges over xdm:Item." .
+    rdfs:comment "Clause 2. This owner axiom is false of xdm:Sequence: the XDM comment says a sequence may hold a function item. A Second Edition sequence's members are nodes and atomic values." .
 
 [] a owl:Axiom ;
     owl:annotatedSource xpath20:Expression ;

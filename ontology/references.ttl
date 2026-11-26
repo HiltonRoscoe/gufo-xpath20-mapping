@@ -30,7 +30,7 @@ xpath20:xdm20 a markup:ReferencedPublication ;
     rdfs:label "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010"@en ;
     cit:citedEdition "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
-    rdfs:comment "E.1 names that Second Edition. Pin 0347265648c9e1944aefffd180132b10e2f08540, spine comment: XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017. The xpath31 citation record on the same IRI also writes XQuery and XPath Data Model 3.1, 21 March 2017. Neither string is the cited edition, so the ontology is not imported. Clause 2 is false of xdm:Item: an item is an atomic value or a node, and xdm:Item is a node, a function item, or an atomic value. Clause 2 is false of xdm:Sequence: xdm:hasMember ranges over xdm:Item. Node kinds have no false axiom and stay the xdm IRIs."@en .
+    rdfs:comment "E.1 names that Second Edition. Pin 0347265648c9e1944aefffd180132b10e2f08540, spine comment: XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017. The xpath31 citation record on the same IRI also writes XQuery and XPath Data Model 3.1, 21 March 2017. Neither string is the cited edition, so the ontology is not imported. Clause 2 is false of xdm:Item: an item is an atomic value or a node, and xdm:Item is a node, a function item, or an atomic value. Clause 2 is false of xdm:Sequence: the XDM comment says a sequence may hold a function item, and a Second Edition sequence's members are nodes and atomic values. Node kinds have no false axiom and stay the xdm IRIs."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017" .
 

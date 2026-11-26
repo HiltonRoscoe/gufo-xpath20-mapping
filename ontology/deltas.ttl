@@ -77,8 +77,9 @@ xpath20:Item a owl:Class , gufo:AbstractIndividualType ;
     rdfs:label "XPath 2.0 item"@en ;
     skos:definition "An atomic value or a node. The same individual is a sequence of length one. A function item is not an item."@en ;
     cov:clauseNumber "2" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xdm:Item: an item is an atomic value or a node, while xdm:Item is a node, a function item, or an atomic value. Not a subclass. The node is xdm:Node. The atomic value is xsddt:AtomicValue. Every 2.0 item is a node or an atomic value. The class is not owl:disjointWith xdm:FunctionItem. A function item is an abstract individual."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xdm:Item: an item is an atomic value or a node, while xdm:Item is a node, a function item, or an atomic value. Not a subclass. The node is xdm:Node. The atomic value is xsddt:AtomicValue. Every 2.0 item is a node or an atomic value. A function item is an abstract individual."@en ;
     owl:disjointWith xpath20:SequenceType , xpath20:Expression ;
+    owl:disjointWith xdm:FunctionItem ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
 
 xpath20:Sequence a owl:Class , gufo:AbstractIndividualType ;
@@ -86,7 +87,7 @@ xpath20:Sequence a owl:Class , gufo:AbstractIndividualType ;
     rdfs:label "XPath 2.0 sequence"@en ;
     skos:definition "An ordered collection of zero or more items. Each item is an atomic value or a node. A nested sequence is not a member."@en ;
     cov:clauseNumber "2" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xdm:Sequence: a member is an item under clause 2, while xdm:hasMember ranges over xdm:Item. Not a subclass."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xdm:Sequence: the XDM comment says a sequence may hold a function item, while a Second Edition sequence's members are nodes and atomic values. Not a subclass."@en ;
     owl:disjointWith xpath20:Expression ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath20#deltas> .
 

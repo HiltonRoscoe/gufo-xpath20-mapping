@@ -7,7 +7,7 @@ The gate is `com.hiltonroscoe.gufo:gufo-harness`. This repository does not vendo
 
 ## Edition
 
-The pinned edition is XML Path Language (XPath) 2.0 (Second Edition), W3C Recommendation 14 December 2010, in `references/REC-xpath20-20101214.html`. This repository maps that edition onto XPath 3.1 and XDM 3.1. It does not redeclare those classes. The clause map is `docs/clause-map.md`. The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file in `references/` and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`.
+The pinned edition is XML Path Language (XPath) 2.0 (Second Edition), W3C Recommendation 14 December 2010, in `references/REC-xpath20-20101214.html`. This repository maps that edition onto XPath 3.1 and XDM 3.1. It does not restate those classes. `ontology/dl-signature.ttl` declares `xdm:FunctionItem` and states no axiom of that class. The clause map is `docs/clause-map.md`. The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file in `references/` and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`.
 
 
 ```powershell
@@ -23,7 +23,8 @@ When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling
 
 ```
 references/REC-xpath20-20101214.html   Second Edition, 14 December 2010
-ontology/foundational.ttl      spine. Imports gUFO and markup. No domain class
+ontology/foundational.ttl      spine. Imports gUFO, markup, and the signature module. No domain class
+ontology/dl-signature.ttl      declares xdm:FunctionItem. States no axiom of that class
 ontology/deltas.ttl            classes whose 2.0 axiom is false of the 3.1 or XDM class
 ontology/alignment.ttl         markup:alignsWith, naming that axiom
 ontology/references.ttl        citation records. Imports the citation vocabulary
