@@ -1,0 +1,427 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xpath20: <https://hiltonroscoe.com/ns/gufo/xpath20#> .
+
+# Sentences of the XPath 2.0 expression-processing development.
+# Not part of the reasoned ontology. ontology/deltas.ttl does not import
+# this document or https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+# This document does not import the deltas module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+# The closure of https://hiltonroscoe.com/ns/gufo/xpath20#deltas is that file, gUFO, and markup.
+# XPath 3.1, XDM, datatypes, formal semantics, the function library, the infoset,
+# and serialization are not imported. markup has no Event-B model and is not refined.
+
+<https://hiltonroscoe.com/ns/gufo/xpath20#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XPath 2.0 Event-B coverage"@en ;
+    rdfs:comment "Analysis-then-evaluation development in eventb/expression-processing/. Sentences whose value lies outside the deltas closure are recorded."@en .
+
+xpath20:EventB-expression a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "context" ;
+    ebcov:subject xpath20:Expression ;
+    ebcov:rodinComponent "XPathProcessing.buc" ;
+    ebcov:rodinElement "Expression" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#Expression; class: Transition; claim: phase=idle then phase :∈ {analyzed, failed}. Carrier set of expression individuals. The class stays in the deltas module, and the expression stays distinct from the evaluation."""@en ;
+    rdfs:label "expression carrier"@en .
+
+xpath20:EventB-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "F" ;
+    ebcov:status "context" ;
+    ebcov:subject xpath20:XPathProcessor ;
+    ebcov:rodinComponent "XPathProcessing.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#XPathProcessor; class: Transition; claim: phase=idle then phase :∈ {analyzed, failed}. Carrier set of processor individuals. Conformance and the static-typing mode stay in the deltas module."""@en ;
+    rdfs:label "processor carrier"@en .
+
+xpath20:EventB-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XPathProcessing.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale """event: none; carrier: none; class: Transition; claim: idle, analyzed, failed, done. Enumerated machine state. It is not a gUFO class and not a copy of an OWL enumeration."""@en ;
+    rdfs:label "phase"@en .
+
+xpath20:EventB-2_2_3_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3" ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ExpressionProcessing.bum" ;
+    ebcov:rodinElement "analyze" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "expr∈Expression" ;
+    ebcov:guard "proc∈Processor" ;
+    ebcov:action "phase:∈{analyzed,failed}" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: none; class: Transition; claim: phase=idle then phase :∈ {analyzed, failed}. Static analysis is enabled from the idle phase and ends analyzed or failed. A static-error code raised in that phase, including err:XPST0001, err:XPST0003, err:XPST0005, err:XPST0008, err:XPST0010, and err:XPST0017, is this failure and disables evaluation. The code's class is not the subject."""@en ;
+    rdfs:label "2.2.3.1 static analysis"@en .
+
+xpath20:EventB-2_2_3_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3" ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "3.1.1" ;
+    ebcov:clauseNumber "3.1.2" ;
+    ebcov:clauseNumber "3.1.4" ;
+    ebcov:clauseNumber "3.1.5" ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "3.2.1.1" ;
+    ebcov:clauseNumber "3.2.1.2" ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:clauseNumber "3.3.1" ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:clauseNumber "3.6" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:clauseNumber "3.8" ;
+    ebcov:clauseNumber "3.9" ;
+    ebcov:clauseNumber "3.10.1" ;
+    ebcov:clauseNumber "3.10.2" ;
+    ebcov:clauseNumber "3.10.3" ;
+    ebcov:clauseNumber "3.10.4" ;
+    ebcov:clauseNumber "3.10.5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ExpressionProcessing.bum" ;
+    ebcov:rodinElement "evaluate" ;
+    ebcov:guard "phase=analyzed" ;
+    ebcov:guard "expr∈Expression" ;
+    ebcov:guard "proc∈Processor" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation; carrier: none; class: Transition; claim: phase=analyzed then phase ≔ done. Dynamic evaluation is enabled only after analysis that did not fail, and it ends with the value obtained. The obtained value stays one xpath20:Sequence through the functional property xpath20:hasResult. This event does not assign the sequence. A value whose class lies outside the closure is a separate recorded sentence."""@en ;
+    rdfs:label "2.2.3.2 evaluation"@en .
+
+xpath20:EventB-2_2_3_1-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExpressionProcessing_errors.bum" ;
+    ebcov:rodinElement "analyze_ok" ;
+    ebcov:refines "analyze" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "expr∈Expression" ;
+    ebcov:guard "proc∈Processor" ;
+    ebcov:action "phase ≔ analyzed" ;
+    ebcov:action "staticError ≔ FALSE" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: none; class: Transition; claim: phase ≔ analyzed and staticError ≔ FALSE. The successful case of analysis. It clears the failure flag and leaves evaluation enabled."""@en ;
+    rdfs:label "2.2.3.1 success"@en .
+
+xpath20:EventB-2_2_3_1-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:clauseNumber "2.5.3" ;
+    ebcov:clauseNumber "3.1.2" ;
+    ebcov:clauseNumber "3.1.5" ;
+    ebcov:clauseNumber "3.2.1.1" ;
+    ebcov:clauseNumber "3.2.1.2" ;
+    ebcov:clauseNumber "3.10.2" ;
+    ebcov:clauseNumber "3.10.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExpressionProcessing_errors.bum" ;
+    ebcov:rodinElement "analyze_fail" ;
+    ebcov:refines "analyze" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "expr∈Expression" ;
+    ebcov:guard "proc∈Processor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "staticError ≔ TRUE" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: none; class: Transition; claim: phase ≔ failed and staticError ≔ TRUE. The failing case of analysis. A static-error code from these clauses sets the flag. Evaluation stays disabled because its guard is still phase = analyzed. The code's class is not the subject."""@en ;
+    rdfs:label "2.2.3.1 failure"@en .
+
+xpath20:EventB-2_2_3_2-refine a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExpressionProcessing_errors.bum" ;
+    ebcov:rodinElement "evaluate" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=analyzed" ;
+    ebcov:guard "expr∈Expression" ;
+    ebcov:guard "proc∈Processor" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation; carrier: none; class: Transition; claim: phase=analyzed then phase ≔ done. The concrete evaluation keeps the abstract guard. After analyze_fail the guard is false because phase = failed."""@en ;
+    rdfs:label "2.2.3.2 evaluation refinement"@en .
+
+xpath20:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExpressionProcessing_errors.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: none; class: Transition; claim: phase=failed ⇔ staticError=TRUE. phase is retained, so the equality is a gluing invariant. The flag is machine state. https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation stays disabled while the flag is true."""@en ;
+    rdfs:label "analysis-before-evaluation gluing invariant"@en .
+
+xpath20:EventB-static-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExpressionProcessing_errors.bum" ;
+    ebcov:rodinElement "staticError" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: none; class: Transition; claim: staticError=TRUE when analysis fails. The flag is this machine's view of an analysis failure. The static, dynamic, and type error classes are declared in https://hiltonroscoe.com/ns/gufo/xpath31#, which this closure does not import, so the flag is not those classes."""@en ;
+    rdfs:label "analysis-failure flag"@en .
+
+xpath20:EventB-events-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:StaticAnalysis ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation. The two event types are disjoint. The phase may change. The occurrences stay distinct individuals."""@en ;
+    rdfs:label "analysis disjoint evaluation"@en .
+
+xpath20:EventB-expression-not-evaluation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:Expression ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#Expression; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation. An expression is disjoint from the evaluation that obtains its value. The value is one sequence of items. The machine keeps the expression parameter distinct from the event."""@en ;
+    rdfs:label "expression disjoint evaluation"@en .
+
+xpath20:EventB-has-result a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:Sequence ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#Sequence; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xpath20#hasResult. hasResult stays the functional link from an evaluation to its one sequence. The link is not a before-and-after in the ontology, and the machine does not assign the sequence."""@en ;
+    rdfs:label "hasResult stays functional"@en .
+
+xpath20:EventB-compatibility-mode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:CompatibilityMode ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#CompatibilityMode; class: Classification; claim: inherence https://hiltonroscoe.com/ns/gufo/xpath20#XPathProcessor. The compatibility mode inheres in one XPath 2.0 processor. The mode is not a phase. Rules that the mode changes in an expression form are recorded where that form's class is outside the closure."""@en ;
+    rdfs:label "compatibility mode inherence"@en .
+
+xpath20:EventB-static-typing-mode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "F.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:StaticTypingFeature ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#StaticTypingFeature; class: Classification; claim: inherence https://hiltonroscoe.com/ns/gufo/xpath20#XPathProcessor. The static typing feature inheres in one XPath 2.0 processor. The mode is not a phase. The inference rules it requires are the formal-semantics citation."""@en ;
+    rdfs:label "static typing feature inherence"@en .
+
+xpath20:EventB-item-test a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:ItemTest ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#ItemTest; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xpath20#Sequence. item() is a sequence type and a subclass of the sequence it matches. That relationship has no before-state and no after-state."""@en ;
+    rdfs:label "item test subclasses sequence"@en .
+
+xpath20:EventB-sequence-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:SequenceType ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#SequenceType; class: Classification; claim: categorizes https://hiltonroscoe.com/ns/gufo/xpath20#Sequence. A sequence type categorizes a sequence. That link has no before-state and no after-state."""@en ;
+    rdfs:label "sequence type categorizes sequence"@en .
+
+xpath20:EventB-sequence-type-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:SequenceType ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#SequenceType; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/xpath20#ItemTest. The sequence-type grammar lists an item type and an occurrence indicator that are present together. The shape is not a phase. Kind tests and atomic types in that grammar lie outside the closure."""@en ;
+    rdfs:label "sequence type grammar"@en .
+
+xpath20:EventB-sequence-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:Sequence ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#Sequence; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/xpath20#Item. The items of a constructed sequence are present together in operand order. The shape is not a phase. Obtaining the sequence is the evaluation event."""@en ;
+    rdfs:label "constructed sequence order"@en .
+
+xpath20:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:XPath20Language ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#XPath20Language; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The language is a formal language. markup has no Event-B model and this development does not refine one. The language individual stays distinct from the processor and from the host."""@en ;
+    rdfs:label "XPath 2.0 language"@en .
+
+xpath20:EventB-host a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "F" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:HostLanguage ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#HostLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. A host language embeds XPath 2.0 and keeps this specification's semantic definitions, except by subsetting or a compatible extension. That constraint has no before-state and no after-state. markup is not refined."""@en ;
+    rdfs:label "host language"@en .
+
+xpath20:EventB-processor-kind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "F" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:XPathProcessor ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#XPathProcessor; class: Classification; claim: subclass http://purl.org/nemo/gufo#FunctionalComplex. A processor is a functional complex. It is the participant of analysis and evaluation, and it is not either event."""@en ;
+    rdfs:label "processor kind"@en .
+
+xpath20:EventB-item a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:Item ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#Item; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xpath20#Sequence. An item is a sequence of length one. The same individual is not split into two carriers."""@en ;
+    rdfs:label "item subclass sequence"@en .
+
+xpath20:EventB-item-not-function a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath20:Item ;
+    ebcov:rationale """event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath20#Item; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xdm#FunctionItem. The deltas module keeps an item disjoint from a function item. The function-item declaration is in the signature module, which the deltas closure does not import, and the machine does not carry that class."""@en ;
+    rdfs:label "item disjoint function item"@en .
+
+xpath20:EventB-not-xpath31 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:clauseNumber "2.1.2" ;
+    ebcov:clauseNumber "2.2.2" ;
+    ebcov:clauseNumber "2.2.5" ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:clauseNumber "2.4.2" ;
+    ebcov:clauseNumber "2.5.3" ;
+    ebcov:clauseNumber "2.5.4" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "3.1.1" ;
+    ebcov:clauseNumber "3.1.2" ;
+    ebcov:clauseNumber "3.1.4" ;
+    ebcov:clauseNumber "3.1.5" ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "3.2.1.1" ;
+    ebcov:clauseNumber "3.2.1.2" ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:clauseNumber "3.3.1" ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:clauseNumber "3.6" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:clauseNumber "3.8" ;
+    ebcov:clauseNumber "3.9" ;
+    ebcov:clauseNumber "3.10.1" ;
+    ebcov:clauseNumber "3.10.2" ;
+    ebcov:clauseNumber "3.10.3" ;
+    ebcov:clauseNumber "3.10.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath31#. Static context, dynamic context, focus, the three error kinds, atomization, and the expression forms are addressed with XPath 3.1 classes. No file of this repository imports https://hiltonroscoe.com/ns/gufo/xpath31#, so those classes are not carriers. Consistency constraints and schema import name the same static context. An alignment link is not an import."""@en ;
+    rdfs:label "XPath 3.1 classes not imported"@en .
+
+xpath20:EventB-not-xpath31-eval a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:clauseNumber "2.2.3" ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:clauseNumber "2.3.3" ;
+    ebcov:clauseNumber "2.4.2" ;
+    ebcov:clauseNumber "2.4.3" ;
+    ebcov:clauseNumber "3.1.4" ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "3.2.1.1" ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:clauseNumber "3.6" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:clauseNumber "3.8" ;
+    ebcov:clauseNumber "3.9" ;
+    ebcov:clauseNumber "3.10.1" ;
+    ebcov:clauseNumber "3.10.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath31#. Evaluation may end in a dynamic error or a type error, may extend the dynamic context, and may apply an atomization, a focus change, or a compatibility-mode rule whose class is an XPath 3.1 class. Those classes are not imported. The codes name that value, so they are not a second development. The successful value remains the evaluation event."""@en ;
+    rdfs:label "evaluation values outside XPath 3.1 import"@en .
+
+xpath20:EventB-not-xdm a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "2.2.1" ;
+    ebcov:clauseNumber "2.2.5" ;
+    ebcov:clauseNumber "2.4.1" ;
+    ebcov:clauseNumber "2.5.1" ;
+    ebcov:clauseNumber "2.5.4" ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "3.2.1.1" ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. The data model, node kinds, document order, untyped annotations, and construction of an instance are XDM classes. This closure does not import https://hiltonroscoe.com/ns/gufo/xdm#. The edition operates on that logical structure. The surface XML syntax is not the carrier."""@en ;
+    rdfs:label "XDM classes not imported"@en .
+
+xpath20:EventB-not-xdm-eval a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Dynamic evaluation may create new data-model values. Those values are XDM individuals. https://hiltonroscoe.com/ns/gufo/xdm# is not imported, so the machine does not carry them."""@en ;
+    rdfs:label "evaluation creates XDM values"@en .
+
+xpath20:EventB-not-xsddt a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "2.2.2" ;
+    ebcov:clauseNumber "2.2.5" ;
+    ebcov:clauseNumber "2.5.1" ;
+    ebcov:clauseNumber "2.5.3" ;
+    ebcov:clauseNumber "2.5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#. Atomic values, predefined schema types, and the in-scope schema definitions are datatype classes. This closure does not import https://hiltonroscoe.com/ns/gufo/xsddt#. Sequence-type matching consults those types and is not a phase of this machine."""@en ;
+    rdfs:label "datatype classes not imported"@en .
+
+xpath20:EventB-not-xsddt-eval a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:clauseNumber "2.4.2" ;
+    ebcov:clauseNumber "2.4.3" ;
+    ebcov:clauseNumber "3.1.1" ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:clauseNumber "3.10.2" ;
+    ebcov:clauseNumber "3.10.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#. A dynamic type, an atomized value, an effective boolean value, a literal, an arithmetic result, a comparison, and a cast are datatype values. https://hiltonroscoe.com/ns/gufo/xsddt# is not imported. The effective boolean value remains a decision over sequences, and this machine does not restate that table."""@en ;
+    rdfs:label "evaluation datatype values"@en .
+
+xpath20:EventB-not-xqsem a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.2.3" ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:clauseNumber "F.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xqsem#. Normalization of the operation tree and the static type inferred when the static typing feature is in effect are the formal-semantics rules. This closure does not import https://hiltonroscoe.com/ns/gufo/xqsem# and does not invent those rules. The feature's inherence stays in the deltas module."""@en ;
+    rdfs:label "formal semantics not imported"@en .
+
+xpath20:EventB-not-functions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.3" ;
+    ebcov:clauseNumber "3.1.5" ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:clauseNumber "3.10.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. Built-in functions, operators, constructor functions, and fn:error are the function library. This closure does not import https://hiltonroscoe.com/ns/gufo/xpath-functions# and does not declare those functions."""@en ;
+    rdfs:label "function library not imported"@en .
+
+xpath20:EventB-not-functions-analysis a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. fn:error must not be evaluated during static analysis. The function is in the function library, which this closure does not import, so the prohibition is not a guard over a local carrier."""@en ;
+    rdfs:label "fn:error during analysis"@en .
+
+xpath20:EventB-not-infoset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/infoset#. Data-model generation may parse a document to an information set before the XDM instance is built. This closure does not import https://hiltonroscoe.com/ns/gufo/infoset#. Construction stays outside this machine."""@en ;
+    rdfs:label "infoset construction not imported"@en .
+
+xpath20:EventB-not-serialization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/serialization#. Serialization converts an instance to octets and is outside the XPath processing domain. This closure does not import https://hiltonroscoe.com/ns/gufo/serialization#. The host's serialization option is that same external step."""@en ;
+    rdfs:label "serialization not imported"@en .
+
+xpath20:EventB-unresolved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3" ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:clauseNumber "2.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: none; carrier: none; class: Undetermined; claim: unresolved. The edition lets an implementation choose any strategy whose result conforms, any non-empty subset of several errors, whether to raise a warning, and how to report an error. It also leaves resource limits implementation-dependent. No single after-state is chosen. Error-code spellings are not rows."""@en ;
+    rdfs:label "implementation choices with no single after-state"@en .
+
+xpath20:EventB-unresolved-analysis a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:clauseNumber "F.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#StaticAnalysis; carrier: none; class: Undetermined; claim: unresolved. When the static typing feature is not in effect, the static types that are assigned are implementation-dependent, and an implementation may raise an inevitable type or dynamic error during analysis without being required to. A static typing extension is an implementation-defined tighter rule. The edition does not choose one after-state."""@en ;
+    rdfs:label "analysis choices left open"@en .
+
+xpath20:EventB-unresolved-eval a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.3" ;
+    ebcov:clauseNumber "2.3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale """event: https://hiltonroscoe.com/ns/gufo/xpath20#Evaluation; carrier: none; class: Undetermined; claim: unresolved. Where an expression can return a value or raise an error, the edition lets the implementation choose, including which operand error propagates, the order of operands, and an early result when only that value or an error remains. No single after-state is chosen."""@en ;
+    rdfs:label "evaluation choices left open"@en .

@@ -34,8 +34,20 @@ ontology/extracted-manifest.txt  re-extraction of the pinned HTML
 ontology/provisions.tsv        requirement rows from that extraction
 cq/foundational-cq.ttl         competency questions the gate executes
 docs/clause-map.md             clause decisions, written before the axioms
+eventb/expression-processing/  analysis then evaluation, Camille text
+eventb/expression-processing-coverage.ttl
 tests are under src/test/java
 ```
+
+## Event-B
+
+The closure document for the processing events is `ontology/deltas.ttl`, `https://hiltonroscoe.com/ns/gufo/xpath20#deltas`. That document imports gUFO and `https://hiltonroscoe.com/ns/gufo/markup#`. XPath 3.1, XDM, the datatype ontology, the formal semantics, the function library, the infoset, and serialization stay citations in `ontology/references.ttl`. A sentence whose value belongs to one of those ontologies is recorded, because this closure does not import it.
+
+`gufo-markup` has no Event-B model. Its README on main records that the middle ontology stays in OWL. This development uses `markup:FormalLanguage` as the OWL parent of the two language classes. It does not refine a markup event.
+
+`eventb/expression-processing/` is the analysis-then-evaluation development. `xpath20:StaticAnalysis` is enabled from the idle phase and ends analyzed or failed. `xpath20:Evaluation` is enabled only from the analyzed phase and ends done. The concrete machine glues `phase = failed` to a flag. The flag is machine state. `xpath20:hasResult` stays the functional link to `xpath20:Sequence`. The registry is `eventb/expression-processing-coverage.ttl`. It imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#` and does not import the deltas module. The reasoned modules do not import that vocabulary.
+
+The Rodin job discharges the proof obligations of that development. It is a separate check from the ontology gate.
 
 Write the clause map before adding a class. Generation declares no domain class. Do not fill the empty spine with a `gufo:Kind` of `gufo:Object`. For each construct that also exists in another ontology, record import, subclass, alignment, citation, or a shared third ontology in the module comment before the axiom. Modules of this specification import one another. Do not add classes to another specification's namespace.
 

@@ -1,0 +1,37 @@
+machine ExpressionProcessing /* Abstract machine for XPath 2.0 clauses 2.2.3.1 and 2.2.3.2. analyze is xpath20:StaticAnalysis. evaluate is xpath20:Evaluation. Analysis is enabled from idle and ends analyzed or failed. Evaluation is enabled only from analyzed. The result sequence stays xpath20:Sequence through xpath20:hasResult. */
+
+sees XPathProcessing
+
+variables
+  phase /* Current processing phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event analyze /* xpath20:StaticAnalysis. Clause 2.2.3.1. The outcome is success or a failure that disables evaluation. */
+  any expr proc
+  where
+  @grd_phase phase=idle
+  @grd_expr expr∈Expression
+  @grd_proc proc∈Processor
+  then
+  @act_phase phase:∈{analyzed,failed}
+  end
+
+  event evaluate /* xpath20:Evaluation. Clause 2.2.3.2. Disabled after a failed analysis because that leaves phase = failed. */
+  any expr proc
+  where
+  @grd_phase phase=analyzed
+  @grd_expr expr∈Expression
+  @grd_proc proc∈Processor
+  then
+  @act_phase phase ≔ done
+  end
+
+end

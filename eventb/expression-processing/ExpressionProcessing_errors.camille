@@ -1,0 +1,58 @@
+machine ExpressionProcessing_errors /* Superposition refinement. phase is retained. staticError is new and is machine state. analyze_ok and analyze_fail both refine analyze. The gluing invariant is phase = failed exactly when staticError is TRUE. The evaluate event keeps its guard. */
+
+refines ExpressionProcessing
+
+sees XPathProcessing
+
+variables
+  phase /* Retained from ExpressionProcessing. Rodin equates the abstract and concrete values. */
+  staticError /* Machine view of an analysis failure. Not an OWL class. The error classes are not imported. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_error staticError∈BOOL
+  @glue phase=failed⇔staticError=TRUE /* Gluing invariant. A failed analysis is exactly the raised flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_error staticError ≔ FALSE
+  end
+
+  event analyze_ok /* Successful static analysis. Refines analyze. */
+  refines analyze
+  any expr proc
+  where
+  @grd_phase phase=idle
+  @grd_expr expr∈Expression
+  @grd_proc proc∈Processor
+  then
+  @act_phase phase ≔ analyzed
+  @act_error staticError ≔ FALSE
+  end
+
+  event analyze_fail /* Static analysis that fails. Refines analyze. */
+  refines analyze
+  any expr proc
+  where
+  @grd_phase phase=idle
+  @grd_expr expr∈Expression
+  @grd_proc proc∈Processor
+  then
+  @act_phase phase ≔ failed
+  @act_error staticError ≔ TRUE
+  end
+
+  event evaluate /* Same guard as the abstract evaluation. Disabled when phase = failed. */
+  refines evaluate
+  any expr proc
+  where
+  @grd_phase phase=analyzed
+  @grd_expr expr∈Expression
+  @grd_proc proc∈Processor
+  then
+  @act_phase phase ≔ done
+  end
+
+end
