@@ -1,0 +1,17 @@
+context XPathProcessing /* Shallow carrier sets for XPath 2.0 expression processing. Expression is the set of xpath20:Expression individuals. Processor is the set of xpath20:XPathProcessor individuals. Phase is machine state and is not a gUFO class. No subclass, disjointness, or inherence axiom is copied. The deltas module does not import this file. */
+
+sets
+  Expression /* Individuals of xpath20:Expression. Clause 3. */
+  Processor /* Individuals of xpath20:XPathProcessor. Section F. */
+  Phase /* Processing phase. Not an OWL class. */
+
+constants
+  idle
+  analyzed
+  failed
+  done
+
+axioms
+  @phases partition(Phase,{idle},{analyzed},{failed},{done}) /* The four phases are distinct and exhaust Phase. */
+
+end
