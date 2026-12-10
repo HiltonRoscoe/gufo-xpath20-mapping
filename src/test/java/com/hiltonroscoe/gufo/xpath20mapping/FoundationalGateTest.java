@@ -132,7 +132,18 @@ class FoundationalGateTest {
             assertFalse(text.contains("rdfs:subClassOf xdm:"), file + " subclasses an XDM class");
             assertFalse(text.contains("rdfs:subClassOf xpath31:"), file + " subclasses an XPath 3.1 class");
             assertFalse(text.contains("alignsWith a owl:ObjectProperty"), file + " redeclares alignsWith");
+            assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/eventb-coverage#"),
+                    file + " names the Event-B coverage vocabulary");
         }
+        assertTrue(Files.isRegularFile(ROOT.resolve("eventb/expression-processing/ExpressionProcessing.camille")));
+        assertTrue(Files.isRegularFile(ROOT.resolve("eventb/expression-processing/ExpressionProcessing_errors.camille")));
+        assertTrue(Files.isRegularFile(ROOT.resolve("eventb/expression-processing/XPathProcessing.camille")));
+        String eventbRegistry = Files.readString(
+                ROOT.resolve("eventb/expression-processing-coverage.ttl"), StandardCharsets.UTF_8);
+        assertTrue(eventbRegistry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#>"));
+        assertFalse(eventbRegistry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xpath20#deltas>"));
+        assertFalse(eventbRegistry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xpath31#>"));
+        assertFalse(eventbRegistry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#>"));
         String references = Files.readString(ROOT.resolve("ontology/references.ttl"), StandardCharsets.UTF_8);
         assertTrue(references.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/citation#>"), references);
         assertFalse(references.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xpath31#>"), references);
