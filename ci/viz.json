@@ -1,0 +1,9 @@
+{
+  "title": "gufo-xpath20-mapping",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "deltas": "deltas.ttl",
+    "dl-signature": "dl-signature.ttl"
+  }
+}
